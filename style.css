@@ -33,6 +33,7 @@
 }
  
 /* ---------- Base ---------- */
+/* Remove margens padrão e facilita o controle do tamanho dos elementos */
 * { box-sizing: border-box; margin: 0; }
  
 body {
@@ -55,9 +56,15 @@ img { max-width: 100%; display: block; }
  
 /* ---------- Navbar ---------- */
 .navbar {
-  position: fixed; inset: 0 0 auto; z-index: 10;
-  height: 60px; padding-inline: 1rem;
-  display: flex; align-items: center; gap: 1rem;
+  position: fixed; /* Mantém a navbar fixa na tela */
+  inset: 0 0 auto; /* Posiciona a navbar no topo da página */
+  z-index: 10;    /* Mantém a navbar acima de outros elementos */
+  height: 60px; 
+  padding-inline: 1rem;   /* Adiciona espaçamento interno nas laterais */
+  /* 1rem normalmente corresponde ao tamanho da fonte padrão do documento, frequentemente 16px. */
+  display: flex;          /* Organiza os elementos em linha */
+  align-items: center;    
+  gap: 1rem;              /* Define espaço entre os elementos */
   background: var(--bg2);
   box-shadow: 0 2px 10px rgba(0, 0, 0, .15);
 }
@@ -273,4 +280,84 @@ button.btn { border: 0; cursor: pointer; }
  
 @media (max-width: 460px) {
   .grade-lendas { grid-template-columns: 1fr; max-width: 320px; margin-inline: auto; }
+}
+
+:root {
+  --r-norte: #E74825;
+  --r-nordeste: #315B43;
+  --r-centro: #FFCC00;
+  --r-sudeste: #58C5B0;
+  --r-sul: #3C8F4C;
+}
+ 
+.titulo-centro { font: 700 clamp(2.4rem, 7vw, 4.2rem)/1.1 var(--font-titulo); color: var(--titulo); text-align: center; }
+.titulo-centro + .pagina-intro { margin-top: 1.5rem; }
+ 
+.explorar {
+  display: grid; grid-template-columns: minmax(0, 560px) auto; justify-content: center;
+  align-items: center; gap: 2.5rem 4rem; margin-bottom: 3rem;
+}
+.mapa { display: block; width: 100%; height: auto; }
+ 
+/* Cada região: cor própria + contorno na cor do texto (garante contraste nos dois temas) */
+.regiao {
+  stroke: var(--texto); stroke-width: 2.5; stroke-linejoin: round;
+  cursor: pointer; transition: opacity .2s, filter .2s;
+}
+.regiao[data-regiao="Norte"]        { fill: var(--r-norte); }
+.regiao[data-regiao="Nordeste"]     { fill: var(--r-nordeste); }
+.regiao[data-regiao="Centro-Oeste"] { fill: var(--r-centro); }
+.regiao[data-regiao="Sudeste"]      { fill: var(--r-sudeste); }
+.regiao[data-regiao="Sul"]          { fill: var(--r-sul); }
+ 
+.regiao:hover, .regiao.is-hover { filter: brightness(1.15); }
+/* as outras regiões ficam acinzentadas (sem mudar o brilho, para os nomes continuarem legíveis) */
+.mapa.tem-selecao .regiao:not(.is-selected) { filter: grayscale(.9); }
+.mapa.tem-selecao .regiao:not(.is-selected):hover { filter: grayscale(.4); }
+.regiao.is-selected { stroke-width: 6; }
+ 
+/* Nomes escritos sobre o mapa: a região não depende só da cor */
+.rotulo { font: 700 24px var(--font); text-anchor: middle; fill: #101915; pointer-events: none; user-select: none; }
+.rotulo.claro { fill: #F2F7EA; }
+ 
+/* Legenda (botões) */
+.legenda { display: flex; flex-direction: column; gap: .7rem; }
+.legenda h2 { margin-bottom: .2rem; font: 600 1.1rem var(--font); color: var(--titulo); }
+ 
+.leg-btn {
+  display: flex; align-items: center; gap: .8rem; min-width: 190px; padding: .6rem 1rem;
+  font: 1.05rem var(--font); text-align: left; cursor: pointer;
+  color: var(--texto); background: transparent;
+  border: 2px solid var(--titulo); border-radius: 10px;
+}
+.leg-btn:hover { background: var(--bg2); }
+.leg-btn[aria-pressed="true"] { font-weight: 600; background: var(--card); color: var(--card-texto); border-color: var(--texto); }
+.leg-btn[aria-pressed="true"]::after { content: "\2713"; margin-left: auto; }   /* ✓ */
+ 
+.amostra { flex: none; width: 20px; height: 20px; border-radius: 4px; border: 2px solid var(--texto); }
+.amostra[data-regiao="Norte"]        { background: var(--r-norte); }
+.amostra[data-regiao="Nordeste"]     { background: var(--r-nordeste); }
+.amostra[data-regiao="Centro-Oeste"] { background: var(--r-centro); }
+.amostra[data-regiao="Sudeste"]      { background: var(--r-sudeste); }
+.amostra[data-regiao="Sul"]          { background: var(--r-sul); }
+ 
+/* Lista de mitos da região escolhida */
+.resultado { max-width: 760px; margin-inline: auto; min-height: 220px; }
+.resultado h2 { font: 600 1.7rem var(--font); color: var(--titulo); }
+.resultado-vazio { margin-top: .75rem; font: 1.05rem var(--font); text-align: center; color: var(--titulo); }
+.resultado h2 + .resultado-vazio { text-align: left; }
+.contagem-regiao { margin: .25rem 0 1rem; font: .9rem var(--font); }
+ 
+.lista-mitos { display: flex; flex-direction: column; gap: .9rem; }
+.lista-mitos li { display: flex; align-items: center; gap: .8rem; flex-wrap: wrap; }
+.lista-mitos a {
+  display: inline-flex; align-items: center; gap: .8rem;
+  font: 400 1.35rem var(--font); color: var(--titulo);
+  text-decoration: underline; text-underline-offset: 4px;
+}
+.lista-mitos a:hover { text-decoration-thickness: 3px; }
+.lista-mitos i { width: 1.6rem; text-align: center; }
+.lista-mitos small {
+  padding: .1rem .6rem; font: .8rem var(--font);
+  color: var(--texto); border: 1px solid var(--titulo); border-radius: 999px;
 }

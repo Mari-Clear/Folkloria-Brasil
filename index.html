@@ -6,20 +6,30 @@
   <title>Folkloria Brasil — Acervo Digital do Folclore Brasileiro</title>
   <link rel="icon" href="asset/logo.png">
 
-  <!-- Aplica o tema salvo antes de desenhar a página (evita "piscar") -->
-  <script>
-    document.documentElement.dataset.theme = localStorage.getItem('folkloria-tema') ||
-      (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-  </script>
+  <!--
+  Define o tema do site antes que a página seja renderizada.
+  Primeiro, verifica se o usuário já escolheu um tema e o salvou no navegador.
+  Caso não exista uma preferência salva, usa a preferência de tema do sistema.
+  Isso evita que a página apareça rapidamente com um tema e depois mude para outro.
+-->
+<script>
+  // Define o tema diretamente no elemento <html>
+  document.documentElement.dataset.theme =
+    // Busca o tema que foi salvo anteriormente no navegador
+    localStorage.getItem('folkloria-tema') ||
+    // Se não houver tema salvo, verifica a preferência do sistema
+    (matchMedia('(prefers-color-scheme: dark)').matches
+      ? 'dark': 'light');
+</script>
 
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Lato&family=Poppins:ital,wght@0,400;0,500;0,600;1,300&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body id="topo">
 
   <!-- NAVBAR -->
-  <header class="navbar" id="topo">
+  <header class="navbar">
     <a href="index.html"><img src="asset/logo.png" alt="Folkloria Brasil" width="40" height="40"></a>
 
     <button class="menu-btn" id="menu-btn" aria-label="Abrir menu"><i class="fa-solid fa-bars"></i></button>
@@ -31,8 +41,9 @@
       <a href="contato.html">Contatos</a>
     </nav>
 
+    <!-- Botão responsável por alternar entre o modo claro e escuro do site -->
     <button class="theme-toggle" id="theme-toggle" aria-label="Alternar modo claro/escuro"><i class="fa-solid fa-sun"></i></button>
-
+                                                                    <!-- Exiba o ícone de sol usando o estilo sólido do Font Awesome. -->
     <div class="search">
       <i class="fa-solid fa-magnifying-glass"></i>
       <input id="search-input" type="search" placeholder="Pesquisar..." aria-label="Pesquisar mitos" autocomplete="off">
@@ -88,7 +99,7 @@
 
         <ul class="track" id="carousel-track">
           <li class="myth-card">
-            <img src="asset/Iara placeholder.jpg" alt="Iara, a sereia dos rios" loading="lazy">
+            <img src="asset/Iara-placeholder.jpg" alt="Iara, a sereia dos rios" loading="lazy">
             <div><h3>Iara</h3><p>Norte <b>★★★★★</b></p><a class="btn" href="mitos/iara.html">Saber mais</a></div>
           </li>
           <li class="myth-card">
@@ -96,15 +107,15 @@
             <div><h3>Curupira</h3><p>Norte <b>★★★★☆</b></p><a class="btn" href="mitos/curupira.html">Saber mais</a></div>
           </li>
           <li class="myth-card">
-            <img src="asset/boitata placeholder.jpg" alt="Boitatá, a serpente de fogo" loading="lazy">
+            <img src="asset/boitata-placeholder.jpg" alt="Boitatá, a serpente de fogo" loading="lazy">
             <div><h3>Boitatá</h3><p>Sul <b>★★★★☆</b></p><a class="btn" href="mitos/boitata.html">Saber mais</a></div>
           </li>
           <li class="myth-card">
-            <img src="asset/saci%20placeholder.jpg" alt="Saci-Pererê" loading="lazy">
+            <img src="asset/saci-placeholder.jpg" alt="Saci-Pererê" loading="lazy">
             <div><h3>Saci</h3><p>Sul <b>★★★★★</b></p><a class="btn" href="mitos/saci.html">Saber mais</a></div>
           </li>
           <li class="myth-card">
-            <img src="asset/mula-sem-cabeça placeholder.jpg" alt="Mula sem Cabeça envolta em chamas" loading="lazy">
+            <img src="asset/mula-sem-cabeca-placeholder.jpg" alt="Mula sem Cabeça envolta em chamas" loading="lazy">
             <div><h3>Mula sem Cabeça</h3><p>Todo o Brasil <b>★★★★☆</b></p><a class="btn" href="mitos/mula.html">Saber mais</a></div>
           </li>
         </ul>
@@ -131,7 +142,7 @@
 
       <div>
         <h2>Redes Sociais</h2>
-        <a href="https://github.com/" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> Github</a>
+        <a href="https://github.com/Mari-Clear" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> Github</a>
         <a href="https://www.instagram.com/" target="_blank" rel="noopener"><i class="fa-brands fa-instagram"></i> Instagram</a>
       </div>
 
