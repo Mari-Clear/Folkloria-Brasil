@@ -26,6 +26,7 @@
         <span>${m.titulo}</span>
       </a>
       ${m.regioes.includes('Todo o Brasil') ? '<small>Todo o Brasil</small>' : ''}
+      ${botaoFavHTML(m)}
     </li>`;
 
   function selecionar(regiao) {

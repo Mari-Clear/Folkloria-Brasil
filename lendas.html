@@ -7,10 +7,17 @@
   <meta name="description" content="Acervo de lendas e mitos do folclore brasileiro: Mula Sem Cabeça, Iara, Curupira, Boitatá, Saci-Pererê e muito mais.">
   <link rel="icon" href="asset/logo.png">
 
-  <!-- Aplica o tema salvo antes de desenhar a página (evita "piscar") -->
+ <!-- Aplica tema e opções de acessibilidade salvos antes de desenhar a página (evita "piscar") -->
   <script>
-    document.documentElement.dataset.theme = localStorage.getItem('folkloria-tema') ||
-      (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    (function () {
+      var d = document.documentElement;
+      try {
+        d.dataset.theme = localStorage.getItem('folkloria-tema') ||
+          (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        var a = JSON.parse(localStorage.getItem('folkloria-acess')) || {};
+        for (var k in a) d.dataset[k] = a[k];
+      } catch (e) {}
+    })();
   </script>
 
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Lato&family=Poppins:ital,wght@0,400;0,500;0,600;1,300&display=swap" rel="stylesheet">
@@ -39,6 +46,8 @@
       <input id="search-input" type="search" placeholder="Pesquisar..." aria-label="Pesquisar mitos" autocomplete="off">
       <ul id="search-results" hidden></ul>
     </div>
+    
+    <a class="fav-link" href="favoritos.html" aria-label="Meus favoritos"><i class="fa-regular fa-heart"></i><span class="fav-count" hidden></span></a>
     <a class="login-link" href="login.html" aria-label="Entrar na conta"><i class="fa-regular fa-circle-user"></i></a>
   </header>
 
