@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contatos — Folkloria Brasil</title>
+  <meta name="description" content="Conte uma lenda que você ouviu ou uma variação de uma história do Folkloria Brasil. Fale com a gente.">
+  <link rel="icon" href="asset/logo.png">
+
+  <!-- Aplica o tema salvo antes de desenhar a página (evita "piscar") -->
+  <script>
+    document.documentElement.dataset.theme = localStorage.getItem('folkloria-tema') ||
+      (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  </script>
+
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Lato&family=Poppins:ital,wght@0,400;0,500;0,600;1,300&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body id="topo">
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <a href="index.html"><img src="asset/logo.png" alt="Folkloria Brasil" width="40" height="40"></a>
+
+    <button class="menu-btn" id="menu-btn" aria-label="Abrir menu"><i class="fa-solid fa-bars"></i></button>
+
+    <nav class="links" id="menu-links">
+      <a href="index.html">Início</a>
+      <a href="lendas.html">Lendas&amp;Mitos</a>
+      <a href="explorar.html">Explorar</a>
+      <a href="contato.html" class="ativo" aria-current="page">Contatos</a>
+    </nav>
+
+    <button class="theme-toggle" id="theme-toggle" aria-label="Alternar modo claro/escuro"><i class="fa-solid fa-sun"></i></button>
+
+    <div class="search">
+      <i class="fa-solid fa-magnifying-glass"></i>
+      <input id="search-input" type="search" placeholder="Pesquisar..." aria-label="Pesquisar mitos" autocomplete="off">
+      <ul id="search-results" hidden></ul>
+    </div>
+
+    <a class="login-link" href="login.html" aria-label="Entrar na conta"><i class="fa-regular fa-circle-user"></i></a>
+  </header>
+
+  <main class="pagina container">
+
+    <h1 class="titulo-centro">Contatos</h1>
+
+    <p class="pagina-intro">
+      Conhece uma lenda que ainda não está por aqui? Ouviu uma versão diferente de uma história
+      que já está no site? Conte para a gente! Cada relato ajuda a preservar a memória do nosso
+      folclore. Você também pode falar comigo pelos contatos ao lado.
+    </p>
+
+    <div class="contato-grid">
+
+      <!-- CONTATOS DIRETOS -->
+      <div class="contato-cards">
+        <!-- TROCAR pelos seus links e dados reais -->
+        <a class="info-card" href="https://github.com/" target="_blank" rel="noopener">
+          <i class="fa-brands fa-github" aria-hidden="true"></i>
+          <span>Github<span class="visually-hidden"> (abre em nova aba)</span></span>
+        </a>
+        <a class="info-card" href="https://www.instagram.com/" target="_blank" rel="noopener">
+          <i class="fa-brands fa-instagram" aria-hidden="true"></i>
+          <span>Instagram<span class="visually-hidden"> (abre em nova aba)</span></span>
+        </a>
+        <a class="info-card" href="tel:+5561900000000">
+          <i class="fa-solid fa-phone" aria-hidden="true"></i>
+          <span>Telefone</span>
+        </a>
+        <a class="info-card" href="mailto:contato@example.com">
+          <i class="fa-regular fa-envelope" aria-hidden="true"></i>
+          <span>E-mail</span>
+        </a>
+      </div>
+
+      <!-- FORMULÁRIO -->
+      <div class="contato-form-box">
+
+        <form class="contato-form" id="contato-form" novalidate>
+          <div class="campo">
+            <label for="c-nome">Nome</label>
+            <input id="c-nome" type="text" autocomplete="name" maxlength="80" aria-describedby="erro-c-nome" required>
+            <p class="erro" id="erro-c-nome" hidden></p>
+          </div>
+
+          <div class="campo">
+            <label for="c-email">E-mail</label>
+            <input id="c-email" type="email" autocomplete="email" maxlength="120" aria-describedby="erro-c-email" required>
+            <p class="erro" id="erro-c-email" hidden></p>
+          </div>
+
+          <div class="campo">
+            <label for="c-mito">Mito/Lenda</label>
+            <!-- as sugestões vêm do mitos.js, mas dá para digitar qualquer nome -->
+            <input id="c-mito" type="text" list="sugestoes-mitos" maxlength="80"
+                   placeholder="Ex.: Saci, ou o nome de uma lenda nova"
+                   aria-describedby="erro-c-mito" required>
+            <datalist id="sugestoes-mitos"></datalist>
+            <p class="erro" id="erro-c-mito" hidden></p>
+          </div>
+
+          <div class="campo">
+            <label for="c-historia">História</label>
+            <textarea id="c-historia" rows="9" maxlength="1500"
+                      placeholder="Conte a história como você ouviu: onde, com quem e o que mudou em relação à versão do site."
+                      aria-describedby="dica-c-historia erro-c-historia" required></textarea>
+            <p class="contador" id="dica-c-historia">0 / 1500 caracteres (mínimo de 30)</p>
+            <p class="erro" id="erro-c-historia" hidden></p>
+          </div>
+
+          <button class="btn-enviar" type="submit">Enviar</button>
+        </form>
+
+        <!-- Mensagem de sucesso (aparece no lugar do formulário) -->
+        <section class="contato-ok" id="contato-ok" aria-labelledby="ok-titulo" hidden>
+          <h2 id="ok-titulo" tabindex="-1">Obrigada, <span id="ok-nome"></span>!</h2>
+          <p>Recebemos o seu relato sobre <strong id="ok-mito"></strong>. Histórias como a sua mantêm o folclore vivo.</p>
+          <button class="btn-enviar" id="enviar-outra" type="button">Contar outra história</button>
+        </section>
+
+        <p class="login-aviso">
+          <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+          Versão de demonstração do projeto: o envio é simulado e nenhum dado sai do seu navegador.
+        </p>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-grid container">
+      <a class="footer-logo" href="index.html">Folkl<img src="asset/logo.png" alt="o" width="34" height="34">ria Brasil</a>
+
+      <div>
+        <h2>Navegação</h2>
+        <a href="index.html">Início</a>
+        <a href="lendas.html">Lendas&amp;Mitos</a>
+        <a href="explorar.html">Explorar</a>
+        <a href="#topo">Voltar ao topo</a>
+      </div>
+
+      <div><h2>Pesquisas e Fontes</h2><p>61 mitos e lendas do Brasil e do mundo - Toda Matéria</p></div>
+
+      <div>
+        <h2>Redes Sociais</h2>
+        <a href="https://github.com/Mari-Clear" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> Github</a>
+        <a href="https://www.instagram.com/" target="_blank" rel="noopener"><i class="fa-brands fa-instagram"></i> Instagram</a>
+      </div>
+
+      <div><h2>Copyright</h2><p>Projeto acadêmico — CEUB, Desenvolvimento de Interfaces 2/2026.</p></div>
+    </div>
+
+    <p class="creditos">© 2026 Folkloria Brasil — Desenvolvido por Maria Clara Pereira — Atualizado em Novembro de 2026</p>
+  </footer>
+
+  <script src="mitos.js"></script>
+  <script src="script.js"></script>
+  <script src="contato.js"></script>
+</body>
+</html>
