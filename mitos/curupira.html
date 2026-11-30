@@ -3,32 +3,42 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Folkloria Brasil — Acervo Digital do Folclore Brasileiro</title>
-  <link rel="icon" href="asset/logo.png">
+  <title>Curupira — Folkloria Brasil</title>
+  <meta name="description" content="Conheça a lenda do Curupira: origem, história, características e versões contadas por leitores.">
+  <link rel="icon" href="../asset/logo.png">
 
-  <!-- Aplica o tema salvo antes de desenhar a página (evita "piscar") -->
+  <!-- Aplica tema e opções de acessibilidade salvos antes de desenhar a página (evita "piscar") -->
   <script>
-    document.documentElement.dataset.theme = localStorage.getItem('folkloria-tema') ||
-      (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    (function () {
+      var d = document.documentElement;
+      try {
+        d.dataset.theme = localStorage.getItem('folkloria-tema') ||
+          (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        var a = JSON.parse(localStorage.getItem('folkloria-acess')) || {};
+        for (var k in a) d.dataset[k] = a[k];
+      } catch (e) {}
+    })();
   </script>
 
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Lato&family=Poppins:ital,wght@0,400;0,500;0,600;1,300&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="../style.css">
 </head>
-<body>
 
-  <!-- NAVBAR -->
+<!-- data-raiz="../" avisa o script.js que esta página está dentro de uma subpasta -->
+<body data-raiz="../">
+
+  <!-- NAVBAR (igual às outras páginas, com ../ nos caminhos) -->
   <header class="navbar" id="topo">
-    <a href="index.html"><img src="asset/logo.png" alt="Folkloria Brasil" width="40" height="40"></a>
+    <a href="../index.html"><img src="../asset/logo.png" alt="Folkloria Brasil" width="40" height="40"></a>
 
     <button class="menu-btn" id="menu-btn" aria-label="Abrir menu"><i class="fa-solid fa-bars"></i></button>
 
     <nav class="links" id="menu-links">
-      <a href="index.html" class="ativo">Início</a>
-      <a href="lendas.html">Lendas&amp;Mitos</a>
-      <a href="explorar.html">Explorar</a>
-      <a href="contato.html">Contatos</a>
+      <a href="../index.html">Início</a>
+      <a href="../lendas.html" class="ativo">Lendas&amp;Mitos</a>
+      <a href="../explorar.html">Explorar</a>
+      <a href="../contato.html">Contatos</a>
     </nav>
 
     <button class="theme-toggle" id="theme-toggle" aria-label="Alternar modo claro/escuro"><i class="fa-solid fa-sun"></i></button>
@@ -38,5 +48,155 @@
       <input id="search-input" type="search" placeholder="Pesquisar..." aria-label="Pesquisar mitos" autocomplete="off">
       <ul id="search-results" hidden></ul>
     </div>
-    <a class="login-link" href="login.html" aria-label="Entrar na conta"><i class="fa-regular fa-circle-user"></i></a>
+
+    <a class="fav-link" href="../favoritos.html" aria-label="Meus favoritos"><i class="fa-regular fa-heart"></i><span class="fav-count" hidden></span></a>
+    <a class="login-link" href="../login.html" aria-label="Entrar na conta"><i class="fa-regular fa-circle-user"></i></a>
   </header>
+
+  <main class="mito">
+    <div class="mito-grid container">
+
+      <!-- ====== TÍTULO E MINI INTRODUÇÃO ====== -->
+      <header class="mito-cabeca">
+        <nav class="migalhas" aria-label="Você está em">
+          <a href="../lendas.html">Lendas&amp;Mitos</a> <span aria-hidden="true">/</span> <span>Curupira</span>
+        </nav>
+
+        <div class="mito-titulo">
+          <h1>Curupira</h1>
+          <!-- O data-fav precisa ser igual ao "id" do mito no mitos.js -->
+          <button class="fav-btn" type="button" data-fav="curupira" data-nome="Curupira"
+                  aria-pressed="false" aria-label="Favoritar Curupira">
+            <i class="fa-regular fa-heart" aria-hidden="true"></i>
+          </button>
+        </div>
+
+        <p class="mito-intro">
+          Você entraria em uma floresta sabendo que poderia encontrar uma criatura misteriosa com os pés virados para trás?
+          O Curupira é conhecido como o guardião das matas e usa seus poderes para proteger a natureza.
+        </p>
+      </header>
+
+      <!-- ====== TEXTOS: ORIGEM E HISTÓRIA ====== -->
+      <div class="mito-texto">
+        <section aria-labelledby="origem">
+          <h2 id="origem">Origem</h2>
+          <p>
+            A lenda do Curupira tem origem nas tradições dos povos indígenas brasileiros. Ela foi transmitida oralmente durante muitas gerações e, posteriormente, foi registrada por pessoas que tiveram contato com os povos indígenas.
+             O Curupira representa a proteção da floresta e dos animais. Sua história também servia para ensinar que não se deve caçar sem necessidade, destruir árvores ou maltratar os seres vivos.
+          </p>
+        </section>
+
+        <section aria-labelledby="historia">
+          <h2 id="historia">História</h2>
+          <p>
+            O Curupira é geralmente descrito como um menino de baixa estatura, com cabelos vermelhos e os pés virados para trás. Ele vive escondido nas florestas e é considerado o protetor dos animais, das árvores e de tudo o que existe na mata. Apesar de parecer uma criança, possui grande força e poderes sobrenaturais.
+            Quando um caçador entra na floresta apenas para matar animais por diversão, o Curupira pode decidir puni-lo. Ele costuma fazer barulhos estranhos, assobiar e criar pegadas que confundem o caminho. Como seus pés são virados para trás, o caçador pode seguir as pegadas pensando que o Curupira está indo em uma direção, quando, na verdade, ele está indo para o lado contrário. Dessa maneira, a pessoa acaba perdida na mata.
+            Por isso, os antigos contavam histórias sobre o Curupira para lembrar que a floresta não pertencia apenas aos seres humanos. Era necessário respeitar os animais, as plantas e todos os elementos da natureza.
+          </p>
+        </section>
+      </div>
+
+      <!-- ====== LADO: IMAGEM E CARACTERÍSTICAS ====== -->
+      <aside class="mito-lado">
+        <figure class="mito-figura">
+          <img src="../asset/curupira-placeholder.jpg" alt="Ilustração do Curupira, protetor das florestas, entre troncos de árvores" width="420" height="590">
+        </figure>
+
+        <h2>Características</h2>
+        <dl class="ficha">
+          <dt>Região:</dt>
+          <dd>Norte</dd>
+
+          <dt>Popularidade:</dt>
+          <dd><span class="stars" role="img" aria-label="Popularidade: 4 de 5">★★★★☆</span></dd>
+
+          <dt>Aparência:</dt>
+          <dd>Menino de cabelos vermelhos, com os pés virados para trás.</dd>
+
+          <dt>Aparições:</dt>
+          <dd>Nas florestas, especialmente quando alguém ameaça a natureza.</dd>
+        </dl>
+      </aside>
+    </div>
+
+    <!-- ====== SUA VERSÃO (relatos enviados pelos leitores) ====== -->
+    <section class="versoes" aria-labelledby="versoes-titulo">
+      <div class="container">
+        <h2 id="versoes-titulo"><i class="fa-regular fa-comment-dots" aria-hidden="true"></i> Sua versão</h2>
+      </div>
+
+      <div class="carousel" role="region" aria-roledescription="carrossel" aria-label="Versões enviadas por leitores">
+        <button class="seta esq" id="versoes-prev" type="button" aria-label="Versão anterior"><i class="fa-solid fa-chevron-left"></i></button>
+
+        <ul class="versoes-track" id="versoes-track" tabindex="0" aria-label="Lista de versões">
+
+          <!-- ==== MODELO DE VERSÃO: copie o bloco <li> inteiro para adicionar outra ==== -->
+          <li class="versao-card">
+            <div class="versao-topo">
+              <span class="avatar" aria-hidden="true"><i class="fa-solid fa-user"></i></span>
+              <h3>Nome-Usuário</h3>
+            </div>
+            <p>EXEMPLO — substitua pelo relato enviado pelo leitor. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+          </li>
+          <!-- ==== fim do modelo ==== -->
+
+          <li class="versao-card">
+            <div class="versao-topo">
+              <span class="avatar" aria-hidden="true"><i class="fa-solid fa-user"></i></span>
+              <h3>Nome-Usuário</h3>
+            </div>
+            <p>EXEMPLO — substitua pelo relato enviado pelo leitor. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+          </li>
+
+          <li class="versao-card">
+            <div class="versao-topo">
+              <span class="avatar" aria-hidden="true"><i class="fa-solid fa-user"></i></span>
+              <h3>Nome-Usuário</h3>
+            </div>
+            <p>EXEMPLO — substitua pelo relato enviado pelo leitor. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p>
+          </li>
+        </ul>
+
+        <button class="seta dir" id="versoes-next" type="button" aria-label="Próxima versão"><i class="fa-solid fa-chevron-right"></i></button>
+      </div>
+
+      <p class="versoes-cta container">
+        Conhece outra versão desta história?
+        <a href="../contato.html?mito=Curupira">Conte a sua</a>.
+      </p>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-grid container">
+      <a class="footer-logo" href="../index.html">Folkl<img src="../asset/logo.png" alt="o" width="34" height="34">ria Brasil</a>
+
+      <div>
+        <h2>Navegação</h2>
+        <a href="#topo">Voltar ao topo</a>
+        <a href="../lendas.html">Lendas&amp;Mitos</a>
+        <a href="../explorar.html">Explorar</a>
+        <a href="../contato.html">Contatos</a>
+        <a href="../favoritos.html">Favoritos</a>
+      </div>
+
+      <div><h2>Pesquisas e Fontes</h2><p>(texto provisório)</p></div>
+
+      <div>
+        <h2>Redes Sociais</h2>
+        <a href="https://github.com/" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> Github</a>
+        <a href="https://www.instagram.com/" target="_blank" rel="noopener"><i class="fa-brands fa-instagram"></i> Instagram</a>
+      </div>
+
+      <div><h2>Copyright</h2><p>Projeto acadêmico — CEUB, Desenvolvimento de Interfaces 2/2026.</p></div>
+    </div>
+
+    <p class="creditos">© 2026 Folkloria Brasil — Desenvolvido por Maria Clara Pereira — Atualizado em Novembro de 2026</p>
+  </footer>
+
+  <script src="../mitos.js"></script>
+  <script src="../script.js"></script>
+</body>
+</html>
