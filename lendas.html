@@ -15,7 +15,7 @@
         d.dataset.theme = localStorage.getItem('folkloria-tema') ||
           (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
         var a = JSON.parse(localStorage.getItem('folkloria-acess')) || {};
-        for (var k in a) d.dataset[k] = a[k];
+        for (var chave in a) d.dataset[chave] = a[chave];
       } catch (e) {}
     })();
   </script>
@@ -123,7 +123,7 @@
       </div>
 
       <div><h2>Pesquisas e Fontes</h2>
-        <p>61 mitos e lendas do Brasil e do mundo - Toda Matéria</p></div>
+        <p>Conheça os principais mitos e lendas do folclore brasileiro - Instituto de Longevidade; 61 mitos e lendas do Brasil e do mundo - Toda Matéria</p></div>
 
       <div>
         <h2>Redes Sociais</h2>
@@ -131,7 +131,7 @@
         <a href="https://www.instagram.com/" target="_blank" rel="noopener"><i class="fa-brands fa-instagram"></i> Instagram</a>
       </div>
 
-      <div><h2>Copyright</h2><p>Projeto acadêmico — CEUB, Desenvolvimento de Interfaces 2/2026.</p></div>
+      <div><h2>Copyright</h2><p>Projeto acadêmico — CEUB, Desenvolvimento de Interfaces 2/2026. Artista original dos mitos: Leandro Lassmar.</p></div>
     </div>
 
     <p class="creditos">© 2026 Folkloria Brasil — Desenvolvido por Maria Clara Pereira — Atualizado em Novembro de 2026</p>

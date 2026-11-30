@@ -6,16 +6,26 @@
   <title>Folkloria Brasil — Acervo Digital do Folclore Brasileiro</title>
   <link rel="icon" href="asset/logo.png">
 
-  <!-- Aplica tema e opções de acessibilidade salvos antes de desenhar a página (evita "piscar") -->
+ <!-- Define o tema do site antes que a página seja renderizada.
+  Primeiro, verifica se o usuário já escolheu um tema e o salvou no navegador.
+  Caso não exista uma preferência salva, usa a preferência de tema do sistema.
+  Isso evita que a página apareça rapidamente com um tema e depois mude para outro. -->
   <script>
-    (function () {
-      var d = document.documentElement;
+     // Executa uma função imediatamente para aplicar as preferências salvas antes da página aparecer
+    (function () { // Crie essa função e execute-a imediatamente
+
+      var d = document.documentElement; // Obtém o elemento <html> da página
       try {
         d.dataset.theme = localStorage.getItem('folkloria-tema') ||
           (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+
+        // Recupera as preferências de acessibilidade salvas no navegador
         var a = JSON.parse(localStorage.getItem('folkloria-acess')) || {};
-        for (var k in a) d.dataset[k] = a[k];
+
+        // Percorre cada preferência e adiciona seus valores como atributos no elemento <html>
+        for (var chave in a) d.dataset[chave] = a[chave];
       } catch (e) {}
+      // Caso aconteça algum erro, simplesmente continua o carregamento da página
     })();
   </script>
 
@@ -23,10 +33,10 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body id="topo">
 
   <!-- NAVBAR -->
-  <header class="navbar" id="topo">
+  <header class="navbar">
     <a href="index.html"><img src="asset/logo.png" alt="Folkloria Brasil" width="40" height="40"></a>
 
     <button class="menu-btn" id="menu-btn" aria-label="Abrir menu"><i class="fa-solid fa-bars"></i></button>
@@ -130,13 +140,13 @@
       <div>
         <h2>Navegação</h2>
         <a href="#topo">Voltar ao topo</a>
-        <a href="lendas.html">Lendas&amp;Mitos</a>
+        <a href="lendas.html">Lendas&Mitos</a>
         <a href="explorar.html">Explorar</a>
         <a href="contato.html">Contatos</a>
         <a href="favoritos.html">Favoritos</a>
       </div>
 
-      <div><h2>Pesquisas e Fontes</h2><p>(texto provisório)</p></div>
+      <div><h2>Pesquisas e Fontes</h2><p>Conheça os principais mitos e lendas do folclore brasileiro - Instituto de Longevidade; 61 mitos e lendas do Brasil e do mundo - Toda Matéria</p></div>
 
       <div>
         <h2>Redes Sociais</h2>
@@ -144,7 +154,7 @@
         <a href="https://www.instagram.com/" target="_blank" rel="noopener"><i class="fa-brands fa-instagram"></i> Instagram</a>
       </div>
 
-      <div><h2>Copyright</h2><p>Projeto acadêmico — CEUB, Desenvolvimento de Interfaces 2/2026.</p></div>
+      <div><h2>Copyright</h2><p>Projeto acadêmico — CEUB, Desenvolvimento de Interfaces 2/2026. Artista original dos mitos: Leandro Lassmar.</p></div>
     </div>
 
     <p class="creditos">© 2026 Folkloria Brasil — Desenvolvido por Maria Clara Pereira — Atualizado em Novembro de 2026</p>

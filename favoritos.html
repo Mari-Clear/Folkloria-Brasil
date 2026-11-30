@@ -15,7 +15,7 @@
         d.dataset.theme = localStorage.getItem('folkloria-tema') ||
           (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
         var a = JSON.parse(localStorage.getItem('folkloria-acess')) || {};
-        for (var k in a) d.dataset[k] = a[k];
+        for (var chave in a) d.dataset[chave] = a[chave];
       } catch (e) {}
     })();
   </script>
@@ -24,17 +24,17 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body id="topo">
 
   <!-- NAVBAR -->
-  <header class="navbar" id="topo">
+  <header class="navbar">
     <a href="index.html"><img src="asset/logo.png" alt="Folkloria Brasil" width="40" height="40"></a>
 
     <button class="menu-btn" id="menu-btn" aria-label="Abrir menu"><i class="fa-solid fa-bars"></i></button>
 
     <nav class="links" id="menu-links">
       <a href="index.html">Início</a>
-      <a href="lendas.html">Lendas&amp;Mitos</a>
+      <a href="lendas.html">Lendas&Mitos</a>
       <a href="explorar.html">Explorar</a>
       <a href="contato.html">Contatos</a>
     </nav>
@@ -88,13 +88,13 @@
       <div>
         <h2>Navegação</h2>
         <a href="index.html">Início</a>
-        <a href="lendas.html">Lendas&amp;Mitos</a>
+        <a href="lendas.html">Lendas&Mitos</a>
         <a href="explorar.html">Explorar</a>
         <a href="contato.html">Contatos</a>
-        <a href="favoritos.html">Favoritos</a>
+        <a href="#topo">Voltar ao topo</a>
       </div>
 
-      <div><h2>Pesquisas e Fontes</h2><p>(texto provisório)</p></div>
+      <div><h2>Pesquisas e Fontes</h2><p>Conheça os principais mitos e lendas do folclore brasileiro - Instituto de Longevidade; 61 mitos e lendas do Brasil e do mundo - Toda Matéria</p></div>
 
       <div>
         <h2>Redes Sociais</h2>
@@ -102,7 +102,7 @@
         <a href="https://www.instagram.com/" target="_blank" rel="noopener"><i class="fa-brands fa-instagram"></i> Instagram</a>
       </div>
 
-      <div><h2>Copyright</h2><p>Projeto acadêmico — CEUB, Desenvolvimento de Interfaces 2/2026.</p></div>
+      <div><h2>Copyright</h2><p>Projeto acadêmico — CEUB, Desenvolvimento de Interfaces 2/2026. Artista original dos mitos: Leandro Lassmar.</p></div>
     </div>
 
     <p class="creditos">© 2026 Folkloria Brasil — Desenvolvido por Maria Clara Pereira — Atualizado em Novembro de 2026</p>
