@@ -37,20 +37,33 @@ function aplicarTema(tema) {
 btnTema.onclick = () => aplicarTema(html.dataset.theme === 'dark' ? 'light' : 'dark');
 
 // ---------- 2. MENU MOBILE ----------
-document.getElementById('menu-btn').onclick = () =>
+// Ao clicar no botão do menu, alterna a classe que controla sua abertura e fechamento
+document.getElementById('menu-btn').onclick = () => 
+  //Quando o elemento menu-btn for clicado, execute o código seguinte.
+
   document.getElementById('menu-links').classList.toggle('is-open');
+  // O toggle adiciona a classe is-open se não estiver presente, ou remove se já estiver, permitindo que o CSS alterne o menu entre aberto e fechado.
 
 // ---------- 3. BUSCA EM TEMPO REAL (usa a lista MITOS do mitos.js) ----------
+// Remove acentos e transforma o texto em letras minúsculas para facilitar a comparação
 const limpar = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
-const lista = document.getElementById('search-results');
+                    // O 'NFD' separa, conceitualmente, o caractere base de seus sinais. Ex: a + acento
 
+// Guarda o elemento HTML onde os resultados da busca serão exibidos
+const lista = document.getElementById('search-results');
+// Executa a busca sempre que o usuário digitar algo no campo de pesquisa
 document.getElementById('search-input').oninput = e => {
+
+  // Pega o texto digitado, remove espaços desnecessários e normaliza o texto
   const q = limpar(e.target.value.trim());
+  // Se houver uma pesquisa, procura correspondências dentro da lista de mitos
   const achados = q
     ? MITOS.filter(m => limpar(`${m.nome} ${m.titulo} ${m.regioes.join(' ')} ${m.tags}`).includes(q))
     : [];
 
+    // Cria os itens HTML com os resultados encontrados
   lista.innerHTML = achados.map(m => `<li><a href="${RAIZ}${m.url}">${m.nome}</a></li>`).join('');
+  // Mostra a lista somente quando houver resultados
   lista.hidden = !achados.length;
 };
 
@@ -274,15 +287,25 @@ function criarPainelAcessibilidade() {
 }
 
 // ---------- 6. ÍCONE DE LOGIN (muda se a pessoa já entrou) ----------
+
+// Função responsável por atualizar o ícone e o texto de acessibilidade do login
 function atualizarIconeLogin() {
+
+   // Procura o link de login na página
   const link = document.querySelector('.login-link');
+   // Se o link não existir nesta página, encerra a função
   if (!link) return;
 
+   // Começa assumindo que não existe usuário conectado
   let usuario = null;
-  try { usuario = JSON.parse(localStorage.getItem('folkloria-usuario')); } catch (e) {}
+
+  // Tenta recuperar os dados do usuário salvos no navegador
+  try { usuario = JSON.parse(localStorage.getItem('folkloria-usuario')); } catch (e) {} // Se houver algum erro ao ler os dados, mantém usuario como null
 
   link.querySelector('i').className = usuario ? 'fa-solid fa-circle-user' : 'fa-regular fa-circle-user';
+  // Se existe usuário, mostra o ícone preenchido; caso contrário, mostra o ícone normal
   link.setAttribute('aria-label', usuario ? `Minha conta (${usuario.nome})` : 'Entrar na conta');
+   // Atualiza o texto usado por leitores de tela
 }
 
 // ---------- Inicialização ----------
